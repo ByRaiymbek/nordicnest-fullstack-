@@ -1,0 +1,16 @@
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+coverage/
+dist/
+build/
+*.log
+
+# Runtime JSON database
+backend/data/db.json
+
+.DS_Store
+Thumbs.db

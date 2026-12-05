@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NordicNest — Smart Home E-Commerce & Consultation</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --navy: #1B3B6F;
+      --navy-dark: #142C54;
+      --ice: #E6F2FA;
+      --sand: #F6E2D3;
+      --surface: #F7F8FA;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #EEF2F6;
+      color: #0F172A;
+      margin: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn-navy { background-color: #1B3B6F; color: #FFFFFF; }
+    .btn-navy:hover { background-color: #142C54; }
+    .btn-sand { background-color: #F6E2D3; color: #1B3B6F; }
+    .btn-sand:hover { background-color: #EFD2BC; }
+    .bg-ice { background-color: #E6F2FA; }
+    .bg-sand { background-color: #F6E2D3; }
+    .text-navy { color: #1B3B6F; }
+    .border-navy { border-color: #1B3B6F; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start sm:py-6 sm:px-4">
+
+  <!-- Portfolio Top Bar (Desktop / Tablet) -->
+  <div class="hidden sm:flex w-full max-w-[430px] items-center justify-between mb-3 px-1">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg bg-[#1B3B6F] text-white flex items-center justify-center font-bold text-xs">N</div>
+      <div>
+        <div class="text-xs font-bold text-slate-900 leading-tight">NordicNest Portfolio Build</div>
+        <div class="text-[11px] text-slate-500">Interactive Mobile Commerce & Consultation</div>
+      </div>
+    </div>
+    <select id="screen-jumper" aria-label="Jump to screen" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 font-medium shadow-sm focus:outline-none focus:border-[#1B3B6F]">
+      <option value="home">Home</option>
+      <option value="categories">Categories</option>
+      <option value="catalog">Smart Home Devices</option>
+      <option value="brands">Brands Directory</option>
+      <option value="brand-store">AuraHome Studio</option>
+      <option value="product">Product Details</option>
+      <option value="search">Search & Filters</option>
+      <option value="cart">Shopping Cart</option>
+      <option value="checkout">Order Checkout</option>
+      <option value="order-confirmed">Order Confirmation</option>
+      <option value="account">Account</option>
+      <option value="orders">My Orders</option>
+      <option value="track">Track Package</option>
+      <option value="setup">Whole-Home Setup</option>
+      <option value="bundle-detail">Bundle Details</option>
+      <option value="bundle-compare">Bundle Comparison</option>
+      <option value="schedule">Schedule Consultation</option>
+      <option value="consultation-confirmed">Consultation Confirmed</option>
+      <option value="wishlist">Wishlist</option>
+      <option value="coupons">My Coupons</option>
+      <option value="devices">My Smart Devices</option>
+      <option value="addresses">Shipping Addresses</option>
+      <option value="payment-methods">Payment Method</option>
+      <option value="notifications">Notifications</option>
+      <option value="support">Customer Support</option>
+      <option value="settings">Settings</option>
+      <option value="return-request">Return Request</option>
+      <option value="write-review">Write a Review</option>
+    </select>
+  </div>
+
+  <!-- Mobile App Shell -->
+  <div id="app-shell" class="w-full sm:w-[410px] min-h-screen sm:min-h-[780px] sm:max-h-[840px] bg-[#F7F8FA] sm:rounded-[32px] sm:shadow-2xl sm:border sm:border-slate-200/80 flex flex-col overflow-hidden relative">
+    <!-- Dynamic Screen Container -->
+    <main id="screen-root" class="flex-1 overflow-y-auto no-scrollbar pb-20"></main>
+
+    <!-- Bottom Tab Navigation (shown on primary tabs) -->
+    <nav id="bottom-nav" class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shrink-0 z-20">
+      <button data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Home</span>
+      </button>
+      <button data-nav="categories" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span>Categories</span>
+      </button>
+      <button data-nav="brands" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium">
+        <i data-lucide="store" class="w-5 h-5"></i>
+        <span>Brands</span>
+      </button>
+      <button data-nav="cart" class="nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span>Cart</span>
+        <span id="cart-badge" class="hidden absolute top-0.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#1B3B6F] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button data-nav="account" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+
+    <!-- In-Page Modal Overlay -->
+    <div id="modal-overlay" class="hidden fixed sm:absolute inset-0 bg-slate-900/50 backdrop-blur-[1px] z-40 flex items-end sm:items-center justify-center p-3">
+      <div id="modal-card" class="bg-white w-full max-w-[380px] rounded-2xl p-5 shadow-xl animate-in"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. SEED DATA & IMAGES
+    // =========================================================
+    const IMAGES = {
+      auracam: "./assets/auracam-2k.jpg",
+      nordiclock: "./assets/nordiclock-pro.jpg",
+      veloclean: "./assets/veloclean-s7.jpg",
+      lumaglow: "./assets/lumaglow-lamp.jpg",
+      klimadial: "./assets/klimadial-sense.jpg",
+      nordicair: "./assets/nordicair-pure.jpg",
+      bedroom: "./assets/bedroom-suite.jpg",
+      living: "./assets/living-ambient.jpg"
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'auracam-2k',
+        name: 'AuraCam 2K Indoor Security Camera',
+        shortName: 'AuraCam 2K',
+        subtitle: '360° Pan-Tilt Indoor',
+        brandId: 'aurahome-studio',
+        brandName: 'AuraHome Studio',
+        category: 'Smart Security',
+        subCategory: 'Indoor Cams',
+        price: 89.99,
+        originalPrice: 119.99,
+        soldPerMonth: '2.1k+ sold/mo',
+        rating: 4.9,
+        badge: 'Flash Sale',
+        flashEnds: '1d 14h',
+        inStock: 142,
+        image: IMAGES.auracam,
+        compatibility: ['Apple Home', 'Alexa'],
+        shipping: 'Free 2-Day Shipping',
+        description: 'Crystal-clear 2K QHD pan-tilt monitoring with private shutter mode and instant motion alerts.',
+        variants: [
+          { id: 'matte-white-single', label: 'Matte White • Single Cam', price: 89.99 },
+          { id: 'matte-white-2pack', label: 'Matte White • 2-Pack', price: 164.99 },
+          { id: 'charcoal-single', label: 'Charcoal • Single', price: 94.99 }
+        ],
+        atAGlance: ['2K QHD pan-tilt monitoring', 'Private shutter mode', 'Works with Apple Home & Alexa']
+      },
+      {
+        id: 'nordiclock-pro',
+        name: 'NordicLock Pro Smart Deadbolt',
+        shortName: 'NordicLock Pro',
+        subtitle: 'Apple Home Key…',
+        brandId: 'nordicnest-official',
+        brandName: 'NordicNest Official',
+        category: 'Smart Security',
+        subCategory: 'Smart Locks',
+        price: 179.00,
+        originalPrice: 229.00,
+        soldPerMonth: '1.2k+ sold/mo',
+        rating: 4.9,
+        badge: 'Top Rated',
+        inStock: 68,
+        image: IMAGES.nordiclock,
+        compatibility: ['Apple Home', 'Matter'],
+        shipping: 'Free 2-Day Shipping',
+        description: 'Smart access for your front door with Apple Home Key tap-to-unlock and backlit keypad.',
+        variants: [
+          { id: 'matte-black-homekey', label: 'Matte Black • Home Key', price: 179.00 },
+          { id: 'brushed-steel-homekey', label: 'Brushed Steel • Home Key', price: 189.00 }
+        ],
+        atAGlance: ['Apple Home Key support', 'Smart deadbolt', 'Matte Black finish']
+      },
+      {
+        id: 'veloclean-s7',
+        name: 'VeloClean S7',
+        shortName: 'VeloClean S7',
+        subtitle: 'LiDAR Mapping & Mop',
+        brandId: 'nordicnest-official',
+        brandName: 'NordicNest Official',
+        category: 'Cleaning',
+        subCategory: 'Vacuums',
+        price: 349.00,
+        originalPrice: 449.00,
+        soldPerMonth: '890+ sold/mo',
+        rating: 4.8,
+        badge: 'Top Rated',
+        inStock: 34,
+        image: IMAGES.veloclean,
+        compatibility: ['Apple Home', 'Alexa'],
+        shipping: 'Free 2-Day Shipping',
+        description: 'A cleaner home with less effort. Precision LiDAR navigation paired with sonic mopping.',
+        variants: [
+          { id: 'robot-vacuum-mop', label: 'Robot Vacuum & Mop', price: 349.00 },
+          { id: 'robot-auto-dock', label: 'With Auto-Empty Dock', price: 429.00 }
+        ],
+        atAGlance: ['LiDAR mapping', 'Vacuum and mop', 'Smart-home cleaning']
+      },
+      {
+        id: 'klimadial-sense',
+        name: 'KlimaDial Sense',
+        shortName: 'KlimaDial Sense',
+        subtitle: 'Energy-Saving…',
+        brandId: 'nordicnest-official',
+        brandName: 'NordicNest Official',
+        category: 'Climate',
+        subCategory: 'Thermostats',
+        price: 129.00,
+        originalPrice: 169.00,
+        soldPerMonth: '640+ sold/mo',
+        rating: 4.7,
+        badge: null,
+        inStock: 51,
+        image: IMAGES.klimadial,
+        compatibility: ['Apple Home', 'Alexa', 'Matter'],
+        shipping: 'Free 2-Day Shipping',
+        description: 'Take control of your home climate with adaptive scheduling and whisper-smooth aluminum dial.',
+        variants: [
+          { id: 'smart-thermostat', label: 'Smart Thermostat', price: 129.00 },
+          { id: 'thermostat-sensor', label: 'Thermostat + Room Sensor', price: 159.00 }
+        ],
+        atAGlance: ['Energy-saving climate control', 'Smart thermostat', 'Check system compatibility before purchase']
+      },
+      {
+        id: 'nordicair-pure-300',
+        name: 'NordicAir Pure 300',
+        shortName: 'NordicAir Pure',
+        subtitle: 'True HEPA-13 Whisper',
+        brandId: 'aurahome-studio',
+        brandName: 'AuraHome Studio',
+        category: 'Climate',
+        subCategory: 'Air Purifiers',
+        price: 149.00,
+        originalPrice: 189.00,
+        soldPerMonth: '950+ sold/mo',
+        rating: 4.9,
+        badge: 'Signature Series',
+        inStock: 92,
+        image: IMAGES.nordicair,
+        compatibility: ['Apple Home', 'Alexa'],
+        shipping: 'Free 2-Day Shipping',
+        description: 'Fresh air, made effortless. 360° True HEPA-13 filtration in a whisper-quiet Scandinavian cylinder.',
+        variants: [
+          { id: 'warm-white-hepa13', label: 'Warm White • HEPA-13', price: 149.00 },
+          { id: 'warm-white-filter-bundle', label: 'Warm White + Extra Filter', price: 179.00 }
+        ],
+        atAGlance: ['True HEPA-13 filtration', 'Whisper-quiet air care', 'Warm White finish']
+      },
+      {
+        id: 'lumaglow-lamp',
+        name: 'LumaGlow Oak Smart Lamp',
+        shortName: 'LumaGlow Lamp',
+        subtitle: 'Matter Tunable White',
+        brandId: 'aurahome-studio',
+        brandName: 'AuraHome Studio',
+        category: 'Lighting',
+        subCategory: 'Table Lamps',
+        price: 64.00,
+        originalPrice: 84.00,
+        soldPerMonth: '1.5k+ sold/mo',
+        rating: 4.8,
+        badge: 'Flash Sale',
+        inStock: 118,
+        image: IMAGES.lumaglow,
+        compatibility: ['Apple Home', 'Alexa', 'Matter'],
+        shipping: 'Free 2-Day Shipping',
+        description: 'Set the mood for every moment with FSC-certified light oak and Matter-native tunable white LED.',
+        variants: [
+          { id: 'light-oak-tunable', label: 'Light Oak • Tunable White', price: 64.00 },
+          { id: 'smoked-oak-tunable', label: 'Smoked Oak • Tunable White', price: 69.00 }
+        ],
+        atAGlance: ['Matter-compatible lighting', 'Tunable white light', 'Light Oak finish']
+      }
+    ];
+
+    const BUNDLES = [
+      {
+        id: 'bedroom-suite',
+        name: 'Complete Smart Bedroom Automation Kit',
+        shortName: 'Bedroom Suite',
+        subtitle: 'Shades, Bulbs & Hub',
+        roomType: 'Bedroom',
+        price: 489.00,
+        originalPrice: 599.00,
+        saveAmount: 110,
+        deviceCount: 4,
+        image: IMAGES.bedroom,
+        highlights: ['Shades, bulbs & hub', '4-device automation bundle', '1-day professional installation included'],
+        includedDevices: [
+          { name: 'Smart Bulbs (2× Tunable Warm)', value: 68 },
+          { name: 'Motorized Shades (Linen Roller)', value: 299 },
+          { name: 'Matter Bridge Hub', value: 63 },
+          { name: 'Smart Thermostat (KlimaDial)', value: 169 }
+        ],
+        installationNote: 'Ships in 2 business days. Certified technician setup, Apple Home pairing, and 2-year hardware warranty.'
+      },
+      {
+        id: 'living-ambient',
+        name: 'Living Ambient Bundle',
+        shortName: 'Living Ambient',
+        subtitle: 'Cove LEDs & Audio',
+        roomType: 'Living Room',
+        price: 629.00,
+        originalPrice: 749.00,
+        saveAmount: 120,
+        deviceCount: 4,
+        image: IMAGES.living,
+        highlights: ['Cove lighting & home audio', 'A coordinated ambient room setup', 'Discuss compatibility with a designer'],
+        includedDevices: [
+          { name: 'Cove LED Strip Kit (Warm 2700K)', value: 189 },
+          { name: 'NordicSound Home Speaker Pair', value: 340 },
+          { name: 'LumaGlow Oak Smart Lamp', value: 64 },
+          { name: 'Matter Bridge Hub', value: 156 }
+        ],
+        installationNote: 'Coordinated cove lighting and home audio with room planning from a smart-home designer.'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      screen: 'home',
+      history: [],
+      selectedProductId: 'auracam-2k',
+      selectedVariantIdx: 0,
+      selectedBundleId: 'bedroom-suite',
+      selectedCategory: 'Featured',
+      catalogSort: 'popular',
+      catalogCompat: 'All',
+      searchQuery: '',
+      brandTab: 'All Products',
+      brandFollowing: { 'aurahome-studio': true, 'nordicnest-official': true },
+      cartEditMode: false,
+      shippingMethod: 'standard',
+      selectedPaymentId: 'visa-4242',
+      orderFilter: 'All',
+      trackingOrderId: 'NN20261203101',
+      returnOrderId: 'NN20261128088',
+      returnReason: 'Not compatible with my setup',
+      reviewProductId: 'lumaglow-lamp',
+      reviewRating: 5,
+      reviewComment: '',
+      setupForm: { cityZip: 'Austin, 78701', sqFt: '1,850 sq ft', roomPackage: 'Bedroom' },
+      estimateResult: null,
+      consultationSlot: 'Tue, Dec 8, 2026 • 10:00 AM CST',
+      lastOrder: null,
+      lastConsultation: null,
+      user: {
+        name: 'Alex Morgan',
+        tier: 'Smart Home Member',
+        homeCity: 'Austin, TX',
+        address: {
+          recipient: 'Alex Morgan',
+          phone: '(512) 555-0194',
+          street: '742 Evergreen Terrace',
+          city: 'Austin',
+          stateZip: 'TX 78701',
+          label: 'Home • Default'
+        }
+      },
+      cart: [
+        { id: 'c1', productId: 'nordiclock-pro', variantLabel: 'Matte Black • Home Key', price: 179.00, qty: 1, selected: true },
+        { id: 'c2', productId: 'auracam-2k', variantLabel: 'Matte White • Single Cam', price: 89.99, qty: 1, selected: true },
+        { id: 'c3', productId: 'nordicair-pure-300', variantLabel: 'Warm White • HEPA-13', price: 149.00, qty: 1, selected: false }
+      ],
+      wishlist: ['nordiclock-pro', 'auracam-2k', 'veloclean-s7', 'klimadial-sense', 'nordicair-pure-300', 'lumaglow-lamp'],
+      coupons: [
+        { code: 'WELCOME5', amount: 5, minSpend: 50, label: '$5 OFF • Orders $50+', claimed: true, applied: true },
+        { code: 'NEST20', amount: 20, minSpend: 150, label: '$20 OFF • Orders $150+', claimed: true, applied: false },
+        { code: 'HOME50', amount: 50, minSpend: 300, label: '$50 OFF • Orders $300+', claimed: true, applied: false }
+      ],
+      orders: [
+        {
+          id: 'NN20261203101',
+          storeName: 'NordicNest Official',
+          status: 'Shipped',
+          productId: 'nordiclock-pro',
+          productName: 'NordicLock Pro Smart Deadbolt',
+          variant: 'Matte Black',
+          qty: 1,
+          total: 179.00,
+          image: IMAGES.nordiclock,
+          trackingStep: 3,
+          estimatedDelivery: 'Within 3–5 business days'
+        },
+        {
+          id: 'NN20261203102',
+          storeName: 'AuraHome Studio',
+          status: 'Processing',
+          productId: 'auracam-2k',
+          productName: 'AuraCam 2K Indoor Camera',
+          variant: 'Matte White',
+          qty: 2,
+          total: 179.98,
+          image: IMAGES.auracam,
+          trackingStep: 2,
+          estimatedDelivery: 'Within 3–5 business days'
+        },
+        {
+          id: 'NN20261128088',
+          storeName: 'NordicNest Official',
+          status: 'Completed',
+          productId: 'lumaglow-lamp',
+          productName: 'LumaGlow Oak Smart Lamp',
+          variant: 'Light Oak',
+          qty: 1,
+          total: 64.00,
+          image: IMAGES.lumaglow,
+          trackingStep: 5,
+          estimatedDelivery: 'Delivered Nov 30, 2026'
+        }
+      ],
+      connectedDevices: [
+        { id: 'd1', name: 'NordicLock Pro', location: 'Front door • Added to your home', spec: 'Apple Home Key • Matte Black' },
+        { id: 'd2', name: 'AuraCam 2K', location: 'Living room • Added to your home', spec: 'Matte White • Indoor camera' }
+      ],
+      notifications: [
+        { id: 'n1', title: 'Your NordicLock order has shipped', subtitle: 'Order update • View package progress', tone: 'ice', action: 'track' },
+        { id: 'n2', title: 'Plan your whole-home setup', subtitle: 'A free consultation helps you choose a compatible kit.', tone: 'neutral', action: 'setup' },
+        { id: 'n3', title: 'Your welcome coupon is ready', subtitle: 'Save $5 on an eligible order of $50 or more.', tone: 'sand', action: 'coupons' }
+      ]
+    };
+
+    let state = loadState();
+    let flashSeconds = 5235; // 01:27:15
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('nordicnest_state_v1');
+        if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('nordicnest_state_v1', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 2. HELPERS & NAVIGATION
+    // =========================================================
+    function money(n) { return '$' + Number(n || 0).toFixed(2); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      document.getElementById('modal-card').innerHTML = html;
+      overlay.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function navigate(screen, opts = {}) {
+      if (opts.pushHistory !== false && state.screen !== screen) {
+        state.history.push(state.screen);
+        if (state.history.length > 20) state.history.shift();
+      }
+      state.screen = screen;
+      if (opts.productId) { state.selectedProductId = opts.productId; state.selectedVariantIdx = 0; }
+      if (opts.bundleId) { state.selectedBundleId = opts.bundleId; }
+      if (opts.orderId) { state.trackingOrderId = opts.orderId; }
+      saveState();
+      render();
+      document.getElementById('screen-root').scrollTop = 0;
+    }
+
+    function goBack() {
+      const prev = state.history.pop() || 'home';
+      navigate(prev, { pushHistory: false });
+    }
+
+    function getProduct(id) {
+      return PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+    }
+
+    function getCartTotals() {
+      const selected = state.cart.filter(c => c.selected);
+      const subtotal = selected.reduce((s, c) => s + c.price * c.qty, 0);
+      const shipping = state.shippingMethod === 'express' ? 14.99 : 0;
+      const appliedCoupon = state.coupons.find(c => c.applied && subtotal >= c.minSpend);
+      const discount = appliedCoupon ? appliedCoupon.amount : 0;
+      const tax = Math.max(0, (subtotal - discount) * 0.0775);
+      const total = Math.max(0, subtotal - discount + shipping + tax);
+      return { selected, subtotal, shipping, discount, tax, total, appliedCoupon };
+    }
+
+    function addToCart(productId, variantLabel, price, qty = 1, openCheckout = false) {
+      const existing = state.cart.find(c => c.productId === productId && c.variantLabel === variantLabel);
+      if (existing) {
+        existing.qty += qty;
+        existing.selected = true;
+      } else {
+        state.cart.push({ id: 'c_' + Date.now(), productId, variantLabel, price, qty, selected: true });
+      }
+      saveState();
+      if (openCheckout) {
+        navigate('checkout');
+      } else {
+        render();
+        showToast('Added to Shopping Cart');
+      }
+    }
+
+    function toggleWishlist(productId) {
+      if (state.wishlist.includes(productId)) {
+        state.wishlist = state.wishlist.filter(id => id !== productId);
+        showToast('Removed from Wishlist');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to Wishlist');
+      }
+      saveState();
+      render();
+    }
+
+    function claimCoupon(code, applyAfter = false) {
+      const c = state.coupons.find(x => x.code === code);
+      if (!c) return;
+      c.claimed = true;
+      if (applyAfter) {
+        state.coupons.forEach(x => x.applied = (x.code === code));
+        showToast(`Applied ${code} (-$${c.amount})`);
+      } else {
+        showToast(`Claimed coupon ${code}`);
+      }
+      saveState();
+      render();
+    }
+
+    // =========================================================
+    // 3. SHARED UI FRAGMENTS
+    // =========================================================
+    function headerBar(title, rightHtml = '') {
+      return `
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+          <button onclick="goBack()" class="w-8 h-8 -ml-1 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100" aria-label="Back">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <h1 class="text-[15px] font-semibold text-slate-900 truncate">${title}</h1>
+          <div class="min-w-[32px] flex justify-end">${rightHtml}</div>
+        </div>
+      `;
+    }
+
+    function productCard(p) {
+      return `
+        <div onclick="navigate('product', { productId: '${p.id}' })" class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm cursor-pointer hover:shadow-md transition-shadow flex flex-col">
+          <div class="relative aspect-square bg-slate-100 overflow-hidden">
+            <img src="${p.image}" alt="${p.shortName}" class="w-full h-full object-cover" />
+            ${p.badge ? `<span class="absolute top-2 left-2 text-[10px] font-semibold px-2 py-0.5 rounded-full ${p.badge === 'Flash Sale' ? 'bg-[#F6E2D3] text-[#1B3B6F]' : 'bg-[#E6F2FA] text-[#1B3B6F]'}">${p.badge}</span>` : ''}
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-[13px] font-semibold text-slate-900 leading-snug truncate">${p.shortName}</div>
+              <div class="text-[11px] text-slate-500 truncate mt-0.5">${p.subtitle}</div>
+            </div>
+            <div class="mt-2">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[14px] font-bold text-[#1B3B6F]">${money(p.price)}</span>
+                <span class="text-[11px] text-slate-400 line-through">${money(p.originalPrice)}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${p.soldPerMonth}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 4. SCREEN RENDERERS
+    // =========================================================
+    function renderHome() {
+      const h = String(Math.floor(flashSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((flashSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(flashSeconds % 60).padStart(2, '0');
+
+      const quickCats = [
+        { label: 'Smart Locks', icon: 'lock', cat: 'Smart Locks' },
+        { label: 'Robot Vacuums', icon: 'disc', cat: 'Cleaning' },
+        { label: 'Smart Lighting', icon: 'lightbulb', cat: 'Lighting' },
+        { label: 'Security Cameras', icon: 'video', cat: 'Smart Security' },
+        { label: 'Climate Control', icon: 'thermometer', cat: 'Climate' },
+        { label: 'Smart Kitchen', icon: 'coffee', cat: 'All' },
+        { label: 'Motorized Shades', icon: 'blinds', cat: 'All' },
+        { label: 'Air Purifiers', icon: 'wind', cat: 'Climate' },
+        { label: 'Smart Plugs', icon: 'plug', cat: 'All' },
+        { label: 'Home Audio', icon: 'speaker', cat: 'All' }
+      ];
+
+      return `
+        <div class="bg-white px-4 pt-3 pb-3">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-[#1B3B6F] text-white flex items-center justify-center font-bold text-xs">N</div>
+              <span class="text-[17px] font-bold tracking-tight text-slate-900">NordicNest</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="navigate('setup')" class="text-[11px] font-semibold bg-[#E6F2FA] text-[#1B3B6F] px-2.5 py-1 rounded-full">Setup</button>
+              <button onclick="navigate('notifications')" class="relative p-1.5 rounded-full hover:bg-slate-100 text-slate-700" aria-label="Notifications">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+              </button>
+            </div>
+          </div>
+          <button onclick="navigate('search')" class="w-full flex items-center gap-2.5 bg-[#F1F4F8] text-slate-400 text-[13px] px-3.5 py-2.5 rounded-xl text-left">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            <span class="truncate">Search smart devices, lighting, appliances...</span>
+          </button>
+        </div>
+
+        <!-- Hero Banner -->
+        <div class="px-4 pt-3">
+          <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#1B3B6F] to-[#2B548F] text-white p-4 flex items-center justify-between shadow-sm">
+            <div class="z-10 max-w-[62%]">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full mb-2">Winter Refresh</span>
+              <h2 class="text-[19px] font-bold leading-tight">Pure Air,<br/>Effortless Living</h2>
+              <p class="text-[11px] text-blue-100 mt-1">Up to 25% off Smart Climate</p>
+              <button onclick="navigate('catalog')" class="mt-3 bg-white text-[#1B3B6F] text-[12px] font-semibold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1 hover:bg-blue-50">
+                Shop Now <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <img src="${IMAGES.nordicair}" alt="NordicAir Pure" class="w-28 h-28 rounded-xl object-cover shadow-md border border-white/20" />
+          </div>
+        </div>
+
+        <!-- 10 Quick Categories -->
+        <div class="px-4 pt-4">
+          <div class="grid grid-cols-5 gap-y-3 gap-x-1.5">
+            ${quickCats.map(c => `
+              <button onclick="state.selectedCategory='${c.cat}'; navigate('catalog')" class="flex flex-col items-center text-center group">
+                <div class="w-11 h-11 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center text-[#1B3B6F] group-hover:bg-[#E6F2FA] transition-colors">
+                  <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-medium text-slate-700 mt-1 leading-tight">${c.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Exclusive Coupons -->
+        <div class="px-4 pt-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-[14px] font-bold text-slate-900">Exclusive Coupons</h3>
+            <button onclick="navigate('coupons')" class="text-[11px] font-medium text-[#1B3B6F]">Tap to claim</button>
+          </div>
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            ${state.coupons.map(c => `
+              <div class="min-w-[156px] bg-[#F6E2D3] rounded-2xl p-3 flex items-center justify-between shrink-0">
+                <div>
+                  <div class="text-[13px] font-extrabold text-[#1B3B6F]">$${c.amount} OFF</div>
+                  <div class="text-[10px] text-slate-700">orders $${c.minSpend}+</div>
+                </div>
+                <button onclick="claimCoupon('${c.code}', true)" class="text-[10px] font-semibold px-2.5 py-1 rounded-full ${c.applied ? 'bg-[#1B3B6F] text-white' : 'bg-white text-[#1B3B6F]'}">
+                  ${c.applied ? 'Applied' : 'Claim'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Flash Deals -->
+        <div class="px-4 pt-5 pb-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-[14px] font-bold text-slate-900">Flash Deals</h3>
+              <div id="flash-timer" class="flex items-center gap-1 text-[10px] font-bold text-white">
+                <span class="bg-[#1B3B6F] px-1.5 py-0.5 rounded">${h}</span>
+                <span class="text-[#1B3B6F]">:</span>
+                <span class="bg-[#1B3B6F] px-1.5 py-0.5 rounded">${m}</span>
+                <span class="text-[#1B3B6F]">:</span>
+                <span class="bg-[#1B3B6F] px-1.5 py-0.5 rounded">${s}</span>
+              </div>
+            </div>
+            <button onclick="navigate('catalog')" class="text-[11px] font-medium text-slate-500">See all</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            ${PRODUCTS.slice(0, 4).map(p => productCard(p)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCategories() {
+      const sideCats = ['Featured', 'Smart Security', 'Cleaning', 'Lighting', 'Kitchen', 'Climate', 'Whole-Home Bundles'];
+      const popularGrid = [
+        { name: 'Smart Locks', img: IMAGES.nordiclock, id: 'nordiclock-pro' },
+        { name: 'Indoor Cams', img: IMAGES.auracam, id: 'auracam-2k' },
+        { name: 'Vacuums', img: IMAGES.veloclean, id: 'veloclean-s7' },
+        { name: 'Table Lamps', img: IMAGES.lumaglow, id: 'lumaglow-lamp' },
+        { name: 'Thermostats', img: IMAGES.klimadial, id: 'klimadial-sense' },
+        { name: 'Air Purifiers', img: IMAGES.nordicair, id: 'nordicair-pure-300' }
+      ];
+      return `
+        <div class="bg-white px-4 pt-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center justify-between mb-2.5">
+            <h1 class="text-[17px] font-bold text-slate-900">Categories</h1>
+            <button onclick="state.selectedCategory='All'; navigate('catalog')" class="text-[12px] font-semibold text-[#1B3B6F]">All Devices</button>
+          </div>
+          <button onclick="navigate('search')" class="w-full flex items-center gap-2 bg-[#F1F4F8] text-slate-400 text-[12px] px-3 py-2 rounded-xl text-left">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>Search smart devices, lighting, appliances...</span>
+          </button>
+        </div>
+        <div class="flex min-h-[600px]">
+          <div class="w-[112px] bg-[#F1F4F8] shrink-0 py-2">
+            ${sideCats.map(c => `
+              <button onclick="state.selectedCategory='${c}'; ${c === 'Whole-Home Bundles' ? "navigate('setup')" : 'render()'}" class="w-full text-left px-3 py-3 text-[12px] leading-snug ${state.selectedCategory === c ? 'bg-white font-semibold text-[#1B3B6F] border-l-3 border-[#1B3B6F]' : 'text-slate-600'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+          <div class="flex-1 bg-white p-3.5">
+            <div onclick="navigate('catalog')" class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#1B3B6F] to-[#2B548F] text-white p-3.5 mb-4 cursor-pointer">
+              <div class="text-[9px] uppercase tracking-wider font-bold text-blue-200">New Arrivals</div>
+              <div class="text-[14px] font-bold mt-0.5">Scandi Smart Living</div>
+            </div>
+            <div class="text-[12px] font-bold text-slate-800 mb-3 text-center">— Popular Devices —</div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${popularGrid.map(item => `
+                <button onclick="navigate('product', { productId: '${item.id}' })" class="flex flex-col items-center text-center">
+                  <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 border border-slate-100" />
+                  <span class="text-[10px] font-medium text-slate-700 mt-1.5 leading-tight">${item.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      let items = [...PRODUCTS];
+      if (state.selectedCategory && state.selectedCategory !== 'All' && state.selectedCategory !== 'Featured') {
+        items = items.filter(p => p.category === state.selectedCategory || p.subCategory === state.selectedCategory);
+      }
+      if (state.catalogCompat !== 'All') {
+        items = items.filter(p => p.compatibility.includes(state.catalogCompat));
+      }
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.toLowerCase();
+        items = items.filter(p => p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q));
+      }
+      if (state.catalogSort === 'price_asc') items.sort((a, b) => a.price - b.price);
+      if (state.catalogSort === 'top_rated') items.sort((a, b) => b.rating - a.rating);
+      if (items.length === 0) items = PRODUCTS;
+
+      return `
+        ${headerBar('Smart Home Devices', `<button onclick="navigate('search')" class="p-1 text-slate-600"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></button>`)}
+        <div class="bg-white px-4 py-2.5 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          ${[
+            { k: 'popular', l: 'Popular' },
+            { k: 'top_rated', l: 'Top Rated' },
+            { k: 'sales', l: 'Sales' },
+            { k: 'price_asc', l: 'Price ↑' }
+          ].map(tab => `
+            <button onclick="state.catalogSort='${tab.k}'; render()" class="px-3 py-1 rounded-full text-[12px] font-medium shrink-0 ${state.catalogSort === tab.k ? 'bg-[#1B3B6F] text-white' : 'bg-slate-100 text-slate-600'}">${tab.l}</button>
+          `).join('')}
+          <button onclick="navigate('search')" class="px-3 py-1 rounded-full text-[12px] font-medium bg-slate-100 text-slate-600 shrink-0 flex items-center gap-1">
+            Filter <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+          </button>
+        </div>
+        <div class="p-4 grid grid-cols-2 gap-3">
+          ${items.map(p => productCard(p)).join('')}
+        </div>
+      `;
+    }
+
+    function renderBrandsDirectory() {
+      const brands = [
+        { id: 'aurahome-studio', name: 'AuraHome Studio', meta: 'Official • 48.2k followers', desc: 'Cameras, air care and smart lighting', img: IMAGES.bedroom },
+        { id: 'nordicnest-official', name: 'NordicNest Official', meta: 'Official • 64.5k followers', desc: 'Smart security and whole-home essentials', img: IMAGES.living }
+      ];
+      return `
+        ${headerBar('Brands Directory')}
+        <div class="p-4 space-y-4">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Designed for a smarter home</h2>
+            <p class="text-[12px] text-slate-500 mt-0.5">Shop our featured stores and discover their latest devices.</p>
+          </div>
+          ${brands.map(b => `
+            <div onclick="navigate('brand-store')" class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <div class="text-[14px] font-bold text-slate-900">${b.name}</div>
+                  <div class="text-[11px] text-slate-500">${b.meta}</div>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#E6F2FA] text-[#1B3B6F]">Visit Store</span>
+              </div>
+              <p class="text-[12px] text-slate-600 mb-2.5">${b.desc}</p>
+              <img src="${b.img}" alt="${b.name}" class="w-full h-36 object-cover rounded-xl" />
+            </div>
+          `).join('')}
+          <button onclick="navigate('catalog')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Browse all products</button>
+        </div>
+      `;
+    }
+
+    function renderBrandStore() {
+      const following = state.brandFollowing['aurahome-studio'];
+      const brandProducts = PRODUCTS.filter(p => p.brandId === 'aurahome-studio');
+      return `
+        ${headerBar('AuraHome Studio')}
+        <div class="bg-white p-4 border-b border-slate-100">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#1B3B6F] text-white flex items-center justify-center font-bold text-lg">A</div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[15px] font-bold text-slate-900">AuraHome Studio</span>
+                  <span class="text-[10px] font-semibold bg-[#E6F2FA] text-[#1B3B6F] px-2 py-0.5 rounded-full">Official</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">48.2k Followers • 4.9 ★</div>
+              </div>
+            </div>
+            <button onclick="state.brandFollowing['aurahome-studio'] = !state.brandFollowing['aurahome-studio']; saveState(); render(); showToast(state.brandFollowing['aurahome-studio'] ? 'Following AuraHome Studio' : 'Unfollowed')" class="px-4 py-1.5 rounded-full text-[12px] font-semibold ${following ? 'bg-slate-100 text-slate-700' : 'btn-navy'}">
+              ${following ? 'Following' : 'Follow'}
+            </button>
+          </div>
+          <div class="flex gap-4 mt-4 border-b border-slate-100 text-[12px] font-medium">
+            ${['All Products', 'Deals', 'New Arrivals', 'About'].map(t => `
+              <button onclick="state.brandTab='${t}'; render()" class="pb-2 ${state.brandTab === t ? 'text-[#1B3B6F] border-b-2 border-[#1B3B6F] font-semibold' : 'text-slate-500'}">${t}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-[#1B3B6F] to-[#2B548F] text-white p-4 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-blue-200 font-bold">Signature Series</div>
+              <div class="text-[16px] font-bold mt-0.5">NordicAir Pure 300</div>
+              <div class="text-[11px] text-blue-100">Whisper-quiet HEPA-13 filtration</div>
+              <button onclick="navigate('product', { productId: 'nordicair-pure-300' })" class="mt-2.5 bg-white text-[#1B3B6F] text-[11px] font-semibold px-3 py-1 rounded-full">View Device</button>
+            </div>
+            <img src="${IMAGES.nordicair}" alt="NordicAir" class="w-20 h-20 rounded-xl object-cover" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-[14px] font-bold text-slate-900">Brand Flash Deals</h3>
+              <button onclick="navigate('catalog')" class="text-[11px] text-[#1B3B6F] font-medium">View all</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              ${brandProducts.map(p => productCard(p)).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProduct() {
+      const p = getProduct(state.selectedProductId);
+      const variant = p.variants[state.selectedVariantIdx] || p.variants[0];
+      const wished = state.wishlist.includes(p.id);
+      const cartCount = state.cart.reduce((s, c) => s + c.qty, 0);
+
+      return `
+        ${headerBar('Product Details', `<button onclick="openShareModal('${p.id}')" class="p-1 text-slate-700" aria-label="Share"><i data-lucide="share-2" class="w-4 h-4"></i></button>`)}
+        <div class="bg-white">
+          <div class="aspect-square bg-slate-100 relative overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-3 right-3 bg-white/90 backdrop-blur text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm">In Stock • ${p.inStock} left</span>
+          </div>
+
+          <div class="bg-[#1B3B6F] text-white px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-baseline gap-2">
+              <span class="text-[20px] font-extrabold">${money(variant.price)}</span>
+              <span class="text-[12px] text-blue-200 line-through">${money(p.originalPrice)}</span>
+            </div>
+            <span class="text-[11px] font-medium text-blue-100">${p.badge || 'In Stock'} ${p.flashEnds ? '• Ends in ' + p.flashEnds : ''}</span>
+          </div>
+
+          <div class="p-4 space-y-4">
+            <div>
+              <h2 class="text-[17px] font-bold text-slate-900 leading-snug">${p.name}</h2>
+              <p class="text-[12.5px] text-slate-600 mt-1.5 leading-relaxed">${p.description}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-[#E6F2FA] text-[#1B3B6F] px-2.5 py-1 rounded-full">
+                <i data-lucide="truck" class="w-3.5 h-3.5"></i> ${p.shipping}
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Works with ${p.compatibility.join(' & ')}
+              </span>
+            </div>
+
+            <!-- Coupons strip -->
+            <div onclick="navigate('coupons')" class="bg-[#F6E2D3]/60 rounded-xl p-2.5 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold bg-[#F6E2D3] text-[#1B3B6F] px-2 py-0.5 rounded">$5 OFF $50+</span>
+                <span class="text-[11px] font-bold bg-[#F6E2D3] text-[#1B3B6F] px-2 py-0.5 rounded">$20 OFF $150+</span>
+              </div>
+              <span class="text-[11px] font-semibold text-[#1B3B6F]">Claim ›</span>
+            </div>
+
+            <!-- Variant selector -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[12px] font-bold text-slate-900">Color / Bundle</span>
+                <span class="text-[11px] text-slate-500">${variant.label}</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${p.variants.map((v, idx) => `
+                  <button onclick="state.selectedVariantIdx=${idx}; render()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border ${state.selectedVariantIdx === idx ? 'bg-[#1B3B6F] text-white border-[#1B3B6F]' : 'bg-white text-slate-700 border-slate-200'}">
+                    ${v.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- At a glance -->
+            <div class="bg-[#F7F8FA] rounded-2xl p-3.5">
+              <div class="text-[12px] font-bold text-slate-900 mb-2">At a glance</div>
+              <ul class="space-y-1.5">
+                ${p.atAGlance.map(g => `
+                  <li class="flex items-center gap-2 text-[12px] text-slate-600">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#1B3B6F] shrink-0"></i>
+                    <span>${g}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <button onclick="openProductQuestionModal('${p.name}')" class="w-full py-2.5 rounded-full border border-slate-200 text-[12px] font-semibold text-slate-700 hover:bg-slate-50">
+              Ask a product question
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Purchase Bar -->
+        <div class="sticky bottom-0 bg-white border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 z-20">
+          <button onclick="toggleWishlist('${p.id}')" class="flex flex-col items-center px-2 text-[10px] ${wished ? 'text-rose-500 font-semibold' : 'text-slate-500'}">
+            <i data-lucide="heart" class="w-5 h-5 ${wished ? 'fill-rose-500' : ''}"></i>
+            <span>Wishlist</span>
+          </button>
+          <button onclick="navigate('cart')" class="relative flex flex-col items-center px-2 text-[10px] text-slate-500">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span>Cart</span>
+            ${cartCount > 0 ? `<span class="absolute -top-0.5 right-0.5 min-w-[15px] h-3.5 px-1 rounded-full bg-[#1B3B6F] text-white text-[9px] font-bold flex items-center justify-center">${cartCount}</span>` : ''}
+          </button>
+          <button onclick="addToCart('${p.id}', '${variant.label}', ${variant.price}, 1, false)" class="flex-1 btn-sand py-2.5 rounded-full text-[12.5px] font-semibold">Add to Cart</button>
+          <button onclick="addToCart('${p.id}', '${variant.label}', ${variant.price}, 1, true)" class="flex-1 btn-navy py-2.5 rounded-full text-[12.5px] font-semibold">Buy Now</button>
+        </div>
+      `;
+    }
+
+    function openShareModal(productId) {
+      const p = getProduct(productId);
+      openModal(`
+        <div class="text-center">
+          <div class="bg-[#1B3B6F] text-white rounded-xl p-3 flex items-center justify-between mb-3">
+            <span class="font-bold text-sm">NordicNest</span>
+            <span class="text-[10px] bg-[#F6E2D3] text-[#1B3B6F] font-bold px-2 py-0.5 rounded-full">$20 Welcome Gift</span>
+          </div>
+          <img src="${p.image}" alt="${p.shortName}" class="w-44 h-44 mx-auto rounded-2xl object-cover shadow-sm" />
+          <div class="mt-3 text-left">
+            <span class="text-[10px] font-semibold bg-[#F6E2D3] text-[#1B3B6F] px-2 py-0.5 rounded-full">Flash Sale</span>
+            <div class="text-[14px] font-bold text-slate-900 mt-1">${p.name}</div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span class="text-[16px] font-extrabold text-[#1B3B6F]">${money(p.price)}</span>
+              <span class="text-[11px] text-slate-400 line-through">${money(p.originalPrice)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1">Scan to shop on NordicNest</div>
+          </div>
+          <div class="mt-4 space-y-2">
+            <button onclick="closeModal(); showToast('Share card copied!')" class="w-full btn-navy py-2.5 rounded-full text-[12.5px] font-semibold">Save Image</button>
+            <button onclick="closeModal()" class="w-full py-2 rounded-full bg-slate-100 text-slate-700 text-[12.5px] font-semibold">Cancel</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openProductQuestionModal(productName) {
+      openModal(`
+        <div>
+          <h3 class="text-[15px] font-bold text-slate-900">Ask about ${productName}</h3>
+          <p class="text-[12px] text-slate-500 mt-1">Our smart-home specialists reply within 1 business hour.</p>
+          <textarea id="q-text" rows="3" placeholder="Ask about compatibility, wiring, or room coverage..." class="w-full mt-3 border border-slate-200 rounded-xl p-2.5 text-[12.5px] focus:outline-none focus:border-[#1B3B6F]"></textarea>
+          <div class="mt-3 flex gap-2">
+            <button onclick="closeModal()" class="flex-1 py-2.5 rounded-full bg-slate-100 text-slate-700 text-[12px] font-semibold">Cancel</button>
+            <button onclick="closeModal(); showToast('Question sent to NordicNest Support')" class="flex-1 btn-navy py-2.5 rounded-full text-[12px] font-semibold">Send Question</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function renderSearch() {
+      const popular = ['Indoor security cameras', 'Smart locks', 'Robot vacuums', 'Smart bedroom bundles'];
+      return `
+        ${headerBar('Search & Filters')}
+        <div class="p-4 space-y-5">
+          <div>
+            <h2 class="text-[17px] font-bold text-slate-900 mb-2">Find your smart-home essentials</h2>
+            <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2.5">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+              <input id="search-input" value="${state.searchQuery}" oninput="state.searchQuery=this.value" type="text" placeholder="Search devices, brands and bundles" class="w-full text-[13px] focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <div class="text-[12px] font-bold text-slate-700 mb-2">Popular searches</div>
+            <div class="flex flex-wrap gap-2">
+              ${popular.map(tag => `
+                <button onclick="state.searchQuery='${tag === 'Smart bedroom bundles' ? '' : tag.split(' ')[0]}'; ${tag === 'Smart bedroom bundles' ? "navigate('setup')" : "navigate('catalog')"}" class="bg-white border border-slate-200 px-3 py-1.5 rounded-full text-[12px] text-slate-700 hover:border-[#1B3B6F]">${tag}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-[12px] font-bold text-slate-700">Refine your results</div>
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-100">
+              <div class="text-[12px] font-semibold text-slate-900 mb-2">Compatibility</div>
+              <div class="flex gap-2">
+                ${['All', 'Apple Home', 'Alexa', 'Matter'].map(c => `
+                  <button onclick="state.catalogCompat='${c}'; render()" class="px-3 py-1 rounded-full text-[11px] font-semibold ${state.catalogCompat === c ? 'bg-[#1B3B6F] text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <button onclick="navigate('catalog')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Show products</button>
+        </div>
+      `;
+    }
+
+    function renderCart() {
+      const { selected, subtotal } = getCartTotals();
+      const allSelected = state.cart.length > 0 && state.cart.every(c => c.selected);
+
+      if (state.cart.length === 0) {
+        return `
+          ${headerBar('Shopping Cart')}
+          <div class="flex flex-col items-center justify-center text-center px-6 py-20">
+            <div class="w-20 h-20 rounded-full bg-[#E6F2FA] text-[#1B3B6F] flex items-center justify-center mb-4">
+              <i data-lucide="shopping-cart" class="w-9 h-9"></i>
+            </div>
+            <h2 class="text-[16px] font-bold text-slate-900">Your cart is empty</h2>
+            <p class="text-[12.5px] text-slate-500 mt-1">Your cart is empty — explore smart home essentials</p>
+            <button onclick="navigate('catalog')" class="mt-5 btn-navy px-6 py-2.5 rounded-full text-[13px] font-semibold">Browse Products</button>
+          </div>
+        `;
+      }
+
+      if (state.cartEditMode) {
+        return `
+          ${headerBar('Edit Shopping Cart', `<button onclick="state.cartEditMode=false; render()" class="text-[12px] font-semibold text-[#1B3B6F]">Done</button>`)}
+          <div class="p-4 space-y-3">
+            <div class="text-[12px] text-slate-500">Your cart contains ${state.cart.length} item(s). ${selected.length} selected for checkout.</div>
+            ${state.cart.map(item => {
+              const p = getProduct(item.productId);
+              return `
+                <div class="bg-white rounded-2xl p-3 border border-slate-100 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img src="${p.image}" alt="${p.shortName}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-bold text-slate-900 truncate">${p.shortName}</div>
+                      <div class="text-[11px] text-slate-500">${money(item.price)} • Qty ${item.qty}</div>
+                    </div>
+                  </div>
+                  <button onclick="state.cart = state.cart.filter(x => x.id !== '${item.id}'); saveState(); render(); showToast('Item removed')" class="text-rose-600 text-[12px] font-semibold px-2 py-1">Remove</button>
+                </div>
+              `;
+            }).join('')}
+            <div class="bg-white rounded-2xl p-4 border border-slate-100 mt-4">
+              <div class="text-[13px] font-bold text-slate-900">Before you clear your cart</div>
+              <p class="text-[11.5px] text-slate-500 mt-1">This removes all ${state.cart.length} items. You can browse products to add them again.</p>
+            </div>
+            <button onclick="state.cart=[]; state.cartEditMode=false; saveState(); render(); showToast('Cart cleared')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Clear cart</button>
+            <button onclick="state.cartEditMode=false; render()" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Keep items</button>
+          </div>
+        `;
+      }
+
+      return `
+        ${headerBar(`Shopping Cart (${state.cart.length})`, `<button onclick="state.cartEditMode=true; render()" class="text-[12px] font-semibold text-[#1B3B6F]">Edit</button>`)}
+        <div class="p-4 space-y-3">
+          ${state.cart.map(item => {
+            const p = getProduct(item.productId);
+            return `
+              <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm flex items-center gap-3">
+                <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleCartSelect('${item.id}')" class="w-4 h-4 accent-[#1B3B6F] rounded shrink-0" />
+                <img onclick="navigate('product', { productId: '${p.id}' })" src="${p.image}" alt="${p.shortName}" class="w-16 h-16 rounded-xl object-cover cursor-pointer shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div onclick="navigate('product', { productId: '${p.id}' })" class="text-[13px] font-bold text-slate-900 truncate cursor-pointer">${p.shortName}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${item.variantLabel}</div>
+                  <div class="flex items-center justify-between mt-2">
+                    <span class="text-[14px] font-bold text-[#1B3B6F]">${money(item.price)}</span>
+                    <div class="flex items-center gap-2 bg-slate-100 rounded-full px-2 py-0.5">
+                      <button onclick="updateCartQty('${item.id}', -1)" class="w-5 h-5 text-slate-700 font-bold">-</button>
+                      <span class="text-[12px] font-semibold w-4 text-center">${item.qty}</span>
+                      <button onclick="updateCartQty('${item.id}', 1)" class="w-5 h-5 text-slate-700 font-bold">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="sticky bottom-0 bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between">
+          <label class="flex items-center gap-2 text-[12px] font-medium text-slate-700 cursor-pointer">
+            <input type="checkbox" ${allSelected ? 'checked' : ''} onchange="toggleAllCart(${!allSelected})" class="w-4 h-4 accent-[#1B3B6F]" />
+            <span>Select All</span>
+          </label>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-[10px] text-slate-500">Subtotal</div>
+              <div class="text-[15px] font-extrabold text-[#1B3B6F]">${money(subtotal)}</div>
+            </div>
+            <button onclick="selectedCheckout()" class="btn-navy px-5 py-2.5 rounded-full text-[13px] font-semibold">Checkout</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCartSelect(id) {
+      const item = state.cart.find(c => c.id === id);
+      if (item) item.selected = !item.selected;
+      saveState(); render();
+    }
+
+    function toggleAllCart(val) {
+      state.cart.forEach(c => c.selected = val);
+      saveState(); render();
+    }
+
+    function updateCartQty(id, delta) {
+      const item = state.cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+      saveState(); render();
+    }
+
+    function selectedCheckout() {
+      if (state.cart.filter(c => c.selected).length === 0) {
+        showToast('Select at least one item');
+        return;
+      }
+      navigate('checkout');
+    }
+
+    function renderCheckout() {
+      const { selected, subtotal, shipping, discount, tax, total, appliedCoupon } = getCartTotals();
+      const addr = state.user.address;
+      const payLabel = state.selectedPaymentId === 'apple-pay' ? 'Apple Pay' : 'Visa ending 4242';
+
+      return `
+        ${headerBar('Order Checkout')}
+        <div class="p-4 space-y-3.5">
+          <!-- Address -->
+          <div onclick="navigate('addresses')" class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[13px] font-bold text-slate-900">${addr.recipient}</span>
+                <span class="text-[10px] font-semibold bg-[#E6F2FA] text-[#1B3B6F] px-2 py-0.5 rounded-full">Home</span>
+              </div>
+              <div class="text-[11.5px] text-slate-500 mt-0.5">${addr.street}, ${addr.city}, ${addr.stateZip}</div>
+              <div class="text-[11px] text-slate-500">${addr.phone}</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </div>
+
+          <!-- Delivery Method -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100">
+            <div class="text-[12px] font-bold text-slate-900 mb-2">Delivery Method</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="state.shippingMethod='standard'; saveState(); render()" class="p-2.5 rounded-xl border text-left ${state.shippingMethod === 'standard' ? 'border-[#1B3B6F] bg-[#E6F2FA]/50' : 'border-slate-200'}">
+                <div class="text-[12px] font-bold text-slate-900">Standard Free</div>
+                <div class="text-[10.5px] text-slate-500 mt-0.5">3–5 business days • $0.00</div>
+              </button>
+              <button onclick="state.shippingMethod='express'; saveState(); render()" class="p-2.5 rounded-xl border text-left ${state.shippingMethod === 'express' ? 'border-[#1B3B6F] bg-[#E6F2FA]/50' : 'border-slate-200'}">
+                <div class="text-[12px] font-bold text-slate-900">Express Next-Day</div>
+                <div class="text-[10.5px] text-slate-500 mt-0.5">Arrives tomorrow • $14.99</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Items -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-bold text-slate-900">Order Summary (${selected.length})</span>
+              <span class="text-[10.5px] text-slate-500">Ships from Austin, TX</span>
+            </div>
+            ${selected.map(item => {
+              const p = getProduct(item.productId);
+              return `
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="${p.image}" alt="${p.shortName}" class="w-11 h-11 rounded-lg object-cover shrink-0" />
+                    <div class="min-w-0">
+                      <div class="text-[12px] font-semibold text-slate-900 truncate">${p.shortName}</div>
+                      <div class="text-[10.5px] text-slate-500 truncate">${item.variantLabel}</div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-[12px] font-bold text-slate-900">${money(item.price)}</div>
+                    <div class="text-[10px] text-slate-400">× ${item.qty}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Coupon -->
+          <div onclick="navigate('coupons')" class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between cursor-pointer">
+            <span class="text-[12px] font-semibold text-slate-800">Coupon & Promo Code</span>
+            <span class="text-[12px] font-bold text-[#1B3B6F]">${appliedCoupon ? `-${money(discount)} Applied ›` : 'Select ›'}</span>
+          </div>
+
+          <!-- Payment -->
+          <div onclick="navigate('payment-methods')" class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center justify-between cursor-pointer">
+            <span class="text-[12px] font-semibold text-slate-800">Payment method</span>
+            <span class="text-[12px] font-bold text-[#1B3B6F]">${payLabel} ›</span>
+          </div>
+
+          <!-- Totals -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 space-y-1.5 text-[12px]">
+            <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+            <div class="flex justify-between text-slate-600"><span>Shipping</span><span>${shipping === 0 ? 'Free ($0.00)' : money(shipping)}</span></div>
+            <div class="flex justify-between text-slate-600"><span>Estimated Tax</span><span>${money(tax)}</span></div>
+            <div class="flex justify-between text-emerald-600 font-medium"><span>Discount</span><span>-${money(discount)}</span></div>
+            <div class="border-t border-slate-100 pt-2 flex justify-between text-[14px] font-extrabold text-[#1B3B6F]">
+              <span>Order Total</span><span>${money(total)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky bottom-0 bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] text-slate-500">Total (Tax Incl.)</div>
+            <div class="text-[16px] font-extrabold text-[#1B3B6F]">${money(total)}</div>
+          </div>
+          <button onclick="placeOrder()" class="btn-navy px-7 py-2.5 rounded-full text-[13px] font-semibold">Place Order</button>
+        </div>
+      `;
+    }
+
+    function placeOrder() {
+      const { selected, total } = getCartTotals();
+      if (selected.length === 0) return;
+      const first = selected[0];
+      const p = getProduct(first.productId);
+      const newOrder = {
+        id: 'NN' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + Math.floor(100 + Math.random() * 899),
+        storeName: p.brandName,
+        status: 'Processing',
+        productId: p.id,
+        productName: p.name,
+        variant: first.variantLabel,
+        qty: selected.reduce((s, i) => s + i.qty, 0),
+        total: Number(total.toFixed(2)),
+        image: p.image,
+        trackingStep: 1,
+        estimatedDelivery: state.shippingMethod === 'express' ? 'Arrives tomorrow' : 'Within 3–5 business days',
+        itemsSummary: selected.map(i => `${getProduct(i.productId).shortName} × ${i.qty}`)
+      };
+      state.orders.unshift(newOrder);
+      state.lastOrder = newOrder;
+      state.trackingOrderId = newOrder.id;
+      state.cart = state.cart.filter(c => !c.selected);
+      saveState();
+      navigate('order-confirmed');
+    }
+
+    function renderOrderConfirmed() {
+      const o = state.lastOrder || state.orders[0];
+      const addr = state.user.address;
+      return `
+        ${headerBar('Order Confirmation')}
+        <div class="p-4 space-y-4">
+          <div class="pt-2">
+            <div class="w-10 h-10 rounded-full bg-[#E6F2FA] text-[#1B3B6F] flex items-center justify-center mb-3">
+              <i data-lucide="check" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-[20px] font-bold text-slate-900">Thank you, ${state.user.name.split(' ')[0]}!</h2>
+            <p class="text-[13px] text-slate-600 mt-0.5">Your order is confirmed</p>
+            <p class="text-[11.5px] text-slate-500 mt-1">We'll send a confirmation and shipping updates to your account.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 space-y-1">
+            <div class="text-[13px] font-bold text-slate-900">Order #${o.id}</div>
+            <div class="text-[12px] text-slate-600">${(o.itemsSummary || [o.productName + ' × ' + o.qty]).join(' • ')}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 space-y-1">
+            <div class="text-[13px] font-bold text-slate-900">Paid • ${money(o.total)}</div>
+            <div class="text-[12px] text-slate-500">${o.estimatedDelivery} • ${state.selectedPaymentId === 'apple-pay' ? 'Apple Pay' : 'Visa ending 4242'}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 space-y-1">
+            <div class="text-[13px] font-bold text-slate-900">Delivering to ${addr.recipient}</div>
+            <div class="text-[12px] text-slate-500">${addr.street}, ${addr.city}, ${addr.stateZip} • ${addr.phone}</div>
+          </div>
+          <div class="space-y-2.5 pt-2">
+            <button onclick="navigate('orders')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">View my orders</button>
+            <button onclick="navigate('home')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Continue shopping</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccount() {
+      const followingCount = Object.values(state.brandFollowing).filter(Boolean).length;
+      return `
+        <div class="bg-white px-4 pt-4 pb-4 border-b border-slate-100">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-[#1B3B6F] text-white flex items-center justify-center font-bold text-base">AM</div>
+              <div>
+                <div class="text-[16px] font-bold text-slate-900">${state.user.name}</div>
+                <span class="inline-block text-[10px] font-semibold bg-[#E6F2FA] text-[#1B3B6F] px-2 py-0.5 rounded-full">${state.user.tier}</span>
+              </div>
+            </div>
+            <button onclick="navigate('settings')" class="p-2 text-slate-600 rounded-full hover:bg-slate-100"><i data-lucide="settings" class="w-5 h-5"></i></button>
+          </div>
+          <div class="grid grid-cols-4 text-center">
+            <button onclick="navigate('wishlist')" class="py-1">
+              <div class="text-[15px] font-bold text-slate-900">${state.wishlist.length}</div>
+              <div class="text-[11px] text-slate-500">Wishlist</div>
+            </button>
+            <button onclick="navigate('brands')" class="py-1">
+              <div class="text-[15px] font-bold text-slate-900">${followingCount}</div>
+              <div class="text-[11px] text-slate-500">Following</div>
+            </button>
+            <button onclick="navigate('coupons')" class="py-1">
+              <div class="text-[15px] font-bold text-slate-900">${state.coupons.length}</div>
+              <div class="text-[11px] text-slate-500">Coupons</div>
+            </button>
+            <button onclick="navigate('catalog')" class="py-1">
+              <div class="text-[15px] font-bold text-slate-900">28</div>
+              <div class="text-[11px] text-slate-500">Viewed</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <!-- Whole-Home Setup Banner -->
+          <div onclick="navigate('setup')" class="bg-[#1B3B6F] text-white rounded-2xl p-4 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-blue-200 font-bold">Whole-Home Setup</div>
+              <div class="text-[14px] font-bold mt-0.5">Book a Free Smart Home Consultation</div>
+            </div>
+            <span class="bg-white text-[#1B3B6F] text-[11px] font-semibold px-3 py-1.5 rounded-full shrink-0">Book Now</span>
+          </div>
+
+          <!-- My Orders Quick Row -->
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[14px] font-bold text-slate-900">My Orders</span>
+              <button onclick="navigate('orders')" class="text-[11.5px] font-medium text-slate-500">View all ›</button>
+            </div>
+            <div class="grid grid-cols-5 gap-1 text-center">
+              ${[
+                { l: 'To Pay', icon: 'wallet', f: 'Pending' },
+                { l: 'To Ship', icon: 'package', f: 'Processing' },
+                { l: 'To Receive', icon: 'truck', f: 'Shipped' },
+                { l: 'Reviews', icon: 'star', s: 'write-review' },
+                { l: 'Returns', icon: 'rotate-ccw', s: 'return-request' }
+              ].map(i => `
+                <button onclick="${i.s ? `navigate('${i.s}')` : `state.orderFilter='${i.f}'; navigate('orders')`}" class="flex flex-col items-center gap-1 py-1 text-slate-600 hover:text-[#1B3B6F]">
+                  <i data-lucide="${i.icon}" class="w-5 h-5"></i>
+                  <span class="text-[10px] font-medium">${i.l}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Account Menu -->
+          <div class="bg-white rounded-2xl border border-slate-100 divide-y divide-slate-100">
+            ${[
+              { label: 'Shipping Addresses', icon: 'map-pin', screen: 'addresses' },
+              { label: 'My Smart Devices', icon: 'cpu', screen: 'devices' },
+              { label: 'Customer Support', icon: 'headphones', screen: 'support' },
+              { label: 'Settings', icon: 'sliders-horizontal', screen: 'settings' }
+            ].map(row => `
+              <button onclick="navigate('${row.screen}')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="${row.icon}" class="w-4 h-4 text-[#1B3B6F]"></i>
+                  <span class="text-[13px] font-medium text-slate-800">${row.label}</span>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrders() {
+      const tabs = ['All', 'Pending', 'Processing', 'Shipped', 'Completed'];
+      const filtered = state.orderFilter === 'All'
+        ? state.orders
+        : state.orders.filter(o => o.status.toLowerCase() === state.orderFilter.toLowerCase());
+
+      return `
+        ${headerBar('My Orders')}
+        <div class="bg-white px-3 pt-2 border-b border-slate-100 flex gap-3 overflow-x-auto no-scrollbar">
+          ${tabs.map(t => `
+            <button onclick="state.orderFilter='${t}'; render()" class="pb-2.5 text-[12px] font-medium shrink-0 ${state.orderFilter === t ? 'text-[#1B3B6F] border-b-2 border-[#1B3B6F] font-semibold' : 'text-slate-500'}">${t}</button>
+          `).join('')}
+        </div>
+        <div class="p-4 space-y-3">
+          ${filtered.length === 0 ? `<div class="text-center py-12 text-[13px] text-slate-500">No orders in "${state.orderFilter}"</div>` : filtered.map(o => `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[12px] font-bold text-slate-900">${o.storeName}</span>
+                <span class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full ${o.status === 'Shipped' ? 'bg-[#E6F2FA] text-[#1B3B6F]' : o.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#F6E2D3] text-[#1B3B6F]'}">${o.status}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="${o.image}" alt="${o.productName}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[13px] font-semibold text-slate-900 truncate">${o.productName}</div>
+                  <div class="text-[11px] text-slate-500">${o.variant} • Qty: ${o.qty}</div>
+                  <div class="text-[12.5px] font-bold text-slate-900 mt-0.5">Total: ${money(o.total)}</div>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 pt-1">
+                <button onclick="addToCart('${o.productId}', '${o.variant}', ${o.total / o.qty}, 1, false)" class="px-3.5 py-1.5 rounded-full border border-slate-200 text-[11.5px] font-semibold text-slate-700">Buy Again</button>
+                ${o.status === 'Completed'
+                  ? `<button onclick="state.reviewProductId='${o.productId}'; navigate('write-review')" class="px-3.5 py-1.5 rounded-full bg-[#F6E2D3] text-[#1B3B6F] text-[11.5px] font-semibold">Review</button>
+                     <button onclick="state.returnOrderId='${o.id}'; navigate('return-request')" class="px-3.5 py-1.5 rounded-full border border-slate-200 text-[11.5px] font-semibold text-slate-700">Return</button>`
+                  : `<button onclick="navigate('track', { orderId: '${o.id}' })" class="px-3.5 py-1.5 rounded-full btn-navy text-[11.5px] font-semibold">Track Package</button>`
+                }
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTrack() {
+      const o = state.orders.find(x => x.id === state.trackingOrderId) || state.orders[0];
+      const addr = state.user.address;
+      const steps = ['Order confirmed', 'Packed in Austin, TX', 'Shipped — In transit', 'Out for delivery', 'Delivered'];
+      return `
+        ${headerBar('Track Package')}
+        <div class="p-4 space-y-3.5">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Your package is on its way</h2>
+            <p class="text-[12px] text-slate-500 mt-0.5">${o.productName}</p>
+          </div>
+          <div class="bg-[#E6F2FA] rounded-2xl p-4">
+            <div class="text-[11px] font-semibold text-[#1B3B6F]">Estimated delivery</div>
+            <div class="text-[15px] font-bold text-slate-900 mt-0.5">${o.estimatedDelivery}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[12.5px] font-bold text-slate-900 mb-3">Shipment progress</div>
+            <div class="space-y-2.5">
+              ${steps.map((s, idx) => {
+                const done = idx + 1 <= (o.trackingStep || 3);
+                const current = idx + 1 === (o.trackingStep || 3);
+                return `
+                  <div class="flex items-center gap-2.5 text-[12.5px] ${done ? 'text-slate-900 font-medium' : 'text-slate-400'}">
+                    <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${current ? 'bg-[#1B3B6F] text-white' : done ? 'bg-emerald-500 text-white' : 'border border-slate-300'}">${done ? '✓' : ''}</span>
+                    <span>${s}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[12px] font-bold text-slate-900">Delivery address</div>
+            <div class="text-[12px] text-slate-600 mt-1">${addr.recipient}<br/>${addr.street}, ${addr.city}, ${addr.stateZip}</div>
+          </div>
+          <div class="space-y-2 pt-1">
+            <button onclick="navigate('support')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Get help with this order</button>
+            <button onclick="navigate('orders')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Back to my orders</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSetup() {
+      const est = state.estimateResult;
+      return `
+        ${headerBar('Whole-Home Setup')}
+        <div class="p-4 space-y-4">
+          <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#1B3B6F] to-[#274D8A] text-white p-4">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Pro Installation</span>
+            <h2 class="text-[18px] font-bold mt-2">Custom Smart Home Design</h2>
+            <p class="text-[12px] text-blue-100 mt-0.5">Tailored lighting, climate & security plans</p>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <div>
+                <label class="text-[10px] text-blue-200 block mb-1">City / ZIP Code</label>
+                <input id="setup-zip" value="${state.setupForm.cityZip}" oninput="state.setupForm.cityZip=this.value" class="w-full bg-white text-slate-900 text-[12px] px-2.5 py-2 rounded-xl focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-[10px] text-blue-200 block mb-1">Home Size (sq ft)</label>
+                <input id="setup-sqft" value="${state.setupForm.sqFt}" oninput="state.setupForm.sqFt=this.value" class="w-full bg-white text-slate-900 text-[12px] px-2.5 py-2 rounded-xl focus:outline-none" />
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="text-[10px] text-blue-200 mb-1.5">Room Package: ${state.setupForm.roomPackage}</div>
+              <div class="flex gap-2">
+                ${['Living Room', 'Bedroom', 'Full Home'].map(pkg => `
+                  <button onclick="state.setupForm.roomPackage='${pkg}'; render()" class="flex-1 py-1.5 rounded-full text-[11px] font-semibold ${state.setupForm.roomPackage === pkg ? 'bg-white text-[#1B3B6F]' : 'bg-white/15 text-white'}">${pkg}</button>
+                `).join('')}
+              </div>
+            </div>
+            <button onclick="calculateEstimate()" class="w-full mt-3.5 bg-[#F6E2D3] text-[#1B3B6F] py-2.5 rounded-full text-[12.5px] font-bold">Get Free Estimate</button>
+            ${est ? `
+              <div class="mt-3 bg-white/15 rounded-xl p-3 text-[12px]">
+                <div class="flex justify-between font-bold"><span>Estimated ${est.roomPackage} Kit</span><span>${money(est.estimatedTotal)}</span></div>
+                <div class="text-[11px] text-blue-100 mt-0.5">Includes ${est.installDays}-day pro install • Save $${est.savings}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-[14px] font-bold text-slate-900">Curated Room Bundles</h3>
+              <button onclick="navigate('bundle-compare')" class="text-[12px] font-semibold text-[#1B3B6F]">Compare</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              ${BUNDLES.map(b => `
+                <div onclick="navigate('bundle-detail', { bundleId: '${b.id}' })" class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm cursor-pointer">
+                  <img src="${b.image}" alt="${b.shortName}" class="w-full h-24 object-cover" />
+                  <div class="p-2.5">
+                    <div class="text-[12.5px] font-bold text-slate-900">${b.shortName}</div>
+                    <div class="text-[10.5px] text-slate-500">${b.subtitle}</div>
+                    <div class="text-[13px] font-extrabold text-[#1B3B6F] mt-1">${money(b.price)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calculateEstimate() {
+      const sqNum = parseInt(String(state.setupForm.sqFt).replace(/[^0-9]/g, ''), 10) || 1850;
+      const pkg = state.setupForm.roomPackage;
+      const base = pkg === 'Full Home' ? 1290 : pkg === 'Living Room' ? 629 : 489;
+      const areaFactor = Math.max(0, Math.round((sqNum - 1200) * 0.12));
+      state.estimateResult = {
+        roomPackage: pkg,
+        estimatedTotal: base + areaFactor,
+        savings: pkg === 'Full Home' ? 280 : 110,
+        installDays: pkg === 'Full Home' ? 2 : 1
+      };
+      saveState();
+      render();
+      showToast('Custom estimate updated');
+    }
+
+    function renderBundleDetail() {
+      const b = BUNDLES.find(x => x.id === state.selectedBundleId) || BUNDLES[0];
+      return `
+        ${headerBar('Bundle Details', `<button onclick="showToast('Bundle link copied')" class="p-1 text-slate-700"><i data-lucide="share-2" class="w-4 h-4"></i></button>`)}
+        <div class="bg-white">
+          <img src="${b.image}" alt="${b.name}" class="w-full h-52 object-cover" />
+          <div class="p-4 space-y-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold bg-[#F6E2D3] text-[#1B3B6F] px-2 py-0.5 rounded-full">SAVE $${b.saveAmount}</span>
+                <span class="text-[11px] text-slate-500">${b.deviceCount}-Device Automation Bundle</span>
+              </div>
+              <h2 class="text-[17px] font-bold text-slate-900 mt-1.5">${b.name}</h2>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-[20px] font-extrabold text-[#1B3B6F]">${money(b.price)}</span>
+                <span class="text-[12px] text-slate-400 line-through">${money(b.originalPrice)}</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[12.5px] font-bold text-slate-900 mb-2">Included Devices</div>
+              <div class="space-y-2">
+                ${b.includedDevices.map(d => `
+                  <div class="bg-[#F7F8FA] rounded-xl px-3 py-2.5 flex items-center justify-between text-[12px]">
+                    <div class="flex items-center gap-2 text-slate-800 font-medium">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                      <span>${d.name}</span>
+                    </div>
+                    <span class="text-slate-500">$${d.value} value</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-[#F6E2D3]/50 rounded-2xl p-3.5">
+              <div class="text-[12.5px] font-bold text-slate-900">1-Day Pro Installation Included</div>
+              <p class="text-[11.5px] text-slate-600 mt-1">${b.installationNote}</p>
+            </div>
+          </div>
+        </div>
+        <div class="sticky bottom-0 bg-white border-t border-slate-200 px-4 py-3 flex gap-2.5">
+          <button onclick="navigate('schedule')" class="flex-1 btn-sand py-2.5 rounded-full text-[12.5px] font-semibold">Book Consultation</button>
+          <button onclick="addToCart('lumaglow-lamp', '${b.shortName} Bundle', ${b.price}, 1, true)" class="flex-1 btn-navy py-2.5 rounded-full text-[12.5px] font-semibold">Buy Bundle</button>
+        </div>
+      `;
+    }
+
+    function renderBundleCompare() {
+      return `
+        ${headerBar('Bundle Comparison')}
+        <div class="p-4 space-y-4">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Find the right room bundle</h2>
+          </div>
+          ${BUNDLES.map(b => `
+            <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+              <div class="text-[14px] font-bold text-slate-900">${b.shortName} • ${money(b.price)}</div>
+              <ul class="space-y-1 text-[12px] text-slate-600">
+                ${b.highlights.map(h => `<li>• ${h}</li>`).join('')}
+              </ul>
+              <img src="${b.image}" alt="${b.shortName}" class="w-full h-32 object-cover rounded-xl" />
+              <button onclick="navigate('bundle-detail', { bundleId: '${b.id}' })" class="w-full py-2 rounded-full border border-slate-200 text-[12px] font-semibold text-[#1B3B6F]">View ${b.roomType.toLowerCase()} bundle</button>
+            </div>
+          `).join('')}
+          <button onclick="navigate('schedule')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Ask a designer</button>
+        </div>
+      `;
+    }
+
+    function renderSchedule() {
+      const slots = ['Tue, Dec 8, 2026 • 10:00 AM CST', 'Wed, Dec 9, 2026 • 2:00 PM CST'];
+      return `
+        ${headerBar('Schedule Consultation')}
+        <div class="p-4 space-y-3.5">
+          <div>
+            <h2 class="text-[18px] font-bold text-slate-900">Let's plan your smart home</h2>
+            <p class="text-[12px] text-slate-500 mt-0.5">Free 30-minute video consultation. No purchase required.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100">
+            <div class="text-[11px] font-semibold text-slate-500">Your project</div>
+            <div class="text-[13px] font-bold text-slate-900 mt-0.5">${state.setupForm.roomPackage} • ${state.setupForm.sqFt}</div>
+            <div class="text-[11.5px] text-slate-500">${state.setupForm.cityZip}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 space-y-2">
+            <div class="text-[12px] font-bold text-slate-900">Available consultation times</div>
+            <div class="text-[11px] text-slate-500">All times shown in Central Time (CST)</div>
+            ${slots.map(s => `
+              <button onclick="state.consultationSlot='${s}'; render()" class="w-full text-left px-3 py-2.5 rounded-xl border text-[12px] font-semibold ${state.consultationSlot === s ? 'bg-[#E6F2FA] border-[#1B3B6F] text-[#1B3B6F]' : 'border-slate-200 text-slate-700'}">
+                ${s}
+              </button>
+            `).join('')}
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 space-y-2">
+            <div class="text-[12px] font-bold text-slate-900">Contact details</div>
+            <div class="text-[12px] text-slate-700"><strong>${state.user.name}</strong> • ${state.user.address.phone}</div>
+            <div class="text-[11px] text-slate-500">Your designer will call this number to start the consultation.</div>
+          </div>
+          <button onclick="confirmConsultation()" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Confirm free consultation</button>
+          <button onclick="navigate('setup')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Change project details</button>
+        </div>
+      `;
+    }
+
+    function confirmConsultation() {
+      state.lastConsultation = {
+        slot: state.consultationSlot,
+        project: `${state.setupForm.roomPackage} • ${state.setupForm.sqFt}`,
+        cityZip: state.setupForm.cityZip
+      };
+      saveState();
+      navigate('consultation-confirmed');
+    }
+
+    function renderConsultationConfirmed() {
+      const c = state.lastConsultation || { slot: state.consultationSlot, project: 'Bedroom • 1,850 sq ft', cityZip: 'Austin, TX 78701' };
+      return `
+        ${headerBar('Consultation Confirmed')}
+        <div class="p-4 space-y-4">
+          <div>
+            <div class="w-10 h-10 rounded-full bg-[#E6F2FA] text-[#1B3B6F] flex items-center justify-center mb-3"><i data-lucide="check" class="w-5 h-5"></i></div>
+            <h2 class="text-[20px] font-bold text-slate-900">You're booked, ${state.user.name.split(' ')[0]}</h2>
+            <p class="text-[12.5px] text-slate-500 mt-0.5">Your smart home starts here.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[11px] text-slate-500">Free design consultation</div>
+            <div class="text-[13.5px] font-bold text-slate-900 mt-0.5">${c.slot}</div>
+            <div class="text-[12px] text-slate-600 mt-1">30-minute video call • We'll call ${state.user.address.phone}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[11px] text-slate-500">Your project</div>
+            <div class="text-[13px] font-bold text-slate-900 mt-0.5">${c.project}</div>
+            <div class="text-[12px] text-slate-500">${c.cityZip}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[12px] font-bold text-slate-900">Before we meet</div>
+            <p class="text-[12px] text-slate-600 mt-1">Have your room dimensions and existing device list ready. Your designer will recommend a compatible setup.</p>
+          </div>
+          <button onclick="navigate('schedule')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Reschedule consultation</button>
+          <button onclick="navigate('account')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Back to account</button>
+        </div>
+      `;
+    }
+
+    function renderWishlist() {
+      const items = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+      return `
+        ${headerBar('Wishlist')}
+        <div class="p-4 space-y-3">
+          <div>
+            <h2 class="text-[17px] font-bold text-slate-900">Saved for your smart home</h2>
+            <p class="text-[12px] text-slate-500">Pick up where you left off with your recent saves.</p>
+          </div>
+          ${items.map(p => `
+            <div class="bg-white rounded-2xl p-3 border border-slate-100 flex items-center justify-between gap-3">
+              <div onclick="navigate('product', { productId: '${p.id}' })" class="flex items-center gap-3 cursor-pointer min-w-0">
+                <img src="${p.image}" alt="${p.shortName}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[13px] font-bold text-slate-900 truncate">${p.shortName}</div>
+                  <div class="text-[12.5px] font-extrabold text-[#1B3B6F]">${money(p.price)}</div>
+                </div>
+              </div>
+              <button onclick="addToCart('${p.id}', '${p.variants[0].label}', ${p.price}, 1, false)" class="px-3 py-1.5 rounded-full bg-[#E6F2FA] text-[#1B3B6F] text-[11px] font-semibold shrink-0">Add</button>
+            </div>
+          `).join('')}
+          <button onclick="navigate('catalog')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Discover more products</button>
+        </div>
+      `;
+    }
+
+    function renderCoupons() {
+      return `
+        ${headerBar('My Coupons')}
+        <div class="p-4 space-y-3.5">
+          <div>
+            <h2 class="text-[17px] font-bold text-slate-900">A little extra for your home</h2>
+            <p class="text-[12px] text-slate-500">Your ${state.coupons.length} available coupons. One coupon per order.</p>
+          </div>
+          ${state.coupons.map(c => `
+            <div onclick="claimCoupon('${c.code}', true)" class="bg-[#F6E2D3] rounded-2xl p-4 cursor-pointer border-2 ${c.applied ? 'border-[#1B3B6F]' : 'border-transparent'}">
+              <div class="flex items-center justify-between">
+                <div class="text-[14px] font-extrabold text-[#1B3B6F]">${c.label}</div>
+                <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full ${c.applied ? 'bg-[#1B3B6F] text-white' : 'bg-white text-[#1B3B6F]'}">${c.applied ? 'Active' : 'Tap to Apply'}</span>
+              </div>
+              <div class="text-[12px] font-bold text-slate-800 mt-1">${c.code}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Available for your next eligible purchase</div>
+            </div>
+          `).join('')}
+          <button onclick="navigate('catalog')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Continue shopping</button>
+          <button onclick="navigate('checkout')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Return to checkout</button>
+        </div>
+      `;
+    }
+
+    function renderAddresses() {
+      const a = state.user.address;
+      return `
+        ${headerBar('Shipping Addresses')}
+        <div class="p-4 space-y-4">
+          <h2 class="text-[17px] font-bold text-slate-900">Where should we deliver?</h2>
+          <div class="bg-[#E6F2FA] rounded-2xl p-4">
+            <div class="text-[12px] font-bold text-[#1B3B6F]">${a.label}</div>
+            <div class="text-[13px] font-semibold text-slate-900 mt-1">${a.recipient}</div>
+            <div class="text-[12px] text-slate-700">${a.street}, ${a.city}, ${a.stateZip}</div>
+            <div class="text-[12px] text-slate-700">${a.phone}</div>
+          </div>
+          <button onclick="navigate('edit-address')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Edit home address</button>
+          <button onclick="goBack()" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Use this address</button>
+        </div>
+      `;
+    }
+
+    function renderEditAddress() {
+      const a = state.user.address;
+      return `
+        ${headerBar('Edit Address')}
+        <div class="p-4 space-y-3">
+          <h2 class="text-[17px] font-bold text-slate-900">Home address</h2>
+          ${[
+            { k: 'recipient', l: 'Recipient', v: a.recipient },
+            { k: 'phone', l: 'Phone number', v: a.phone },
+            { k: 'street', l: 'Street address', v: a.street },
+            { k: 'city', l: 'City', v: a.city },
+            { k: 'stateZip', l: 'State / ZIP code', v: a.stateZip }
+          ].map(f => `
+            <div class="bg-white rounded-2xl p-3 border border-slate-100">
+              <label class="text-[10.5px] font-semibold text-slate-500 block">${f.l}</label>
+              <input id="addr-${f.k}" value="${f.v}" class="w-full text-[13px] font-medium text-slate-900 mt-0.5 focus:outline-none" />
+            </div>
+          `).join('')}
+          <button onclick="saveAddress()" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold mt-2">Save address</button>
+        </div>
+      `;
+    }
+
+    function saveAddress() {
+      state.user.address.recipient = document.getElementById('addr-recipient').value;
+      state.user.address.phone = document.getElementById('addr-phone').value;
+      state.user.address.street = document.getElementById('addr-street').value;
+      state.user.address.city = document.getElementById('addr-city').value;
+      state.user.address.stateZip = document.getElementById('addr-stateZip').value;
+      saveState();
+      showToast('Address updated');
+      goBack();
+    }
+
+    function renderPaymentMethods() {
+      return `
+        ${headerBar('Payment Method')}
+        <div class="p-4 space-y-3.5">
+          <div>
+            <h2 class="text-[17px] font-bold text-slate-900">How would you like to pay?</h2>
+            <p class="text-[12px] text-slate-500">Choose a saved method. You can review your order before placing it.</p>
+          </div>
+          ${[
+            { id: 'visa-4242', title: 'Visa ending 4242', sub: 'Saved card • Expires 08/28' },
+            { id: 'apple-pay', title: 'Apple Pay', sub: 'Use the cards saved to your Apple Wallet' }
+          ].map(pm => `
+            <div onclick="state.selectedPaymentId='${pm.id}'; saveState(); render()" class="bg-white rounded-2xl p-4 border-2 cursor-pointer ${state.selectedPaymentId === pm.id ? 'border-[#1B3B6F] bg-[#E6F2FA]/30' : 'border-slate-100'}">
+              <div class="text-[13.5px] font-bold text-slate-900">${pm.title}</div>
+              <div class="text-[11.5px] text-slate-500 mt-0.5">${pm.sub}</div>
+            </div>
+          `).join('')}
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 text-[11.5px] text-slate-500">
+            <strong class="text-slate-800 block mb-0.5">Payment protection</strong>
+            Your payment details are encrypted. You will only be charged when you place the order.
+          </div>
+          <button onclick="goBack()" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Use selected payment</button>
+        </div>
+      `;
+    }
+
+    function renderDevices() {
+      return `
+        ${headerBar('My Smart Devices')}
+        <div class="p-4 space-y-3.5">
+          <div>
+            <h2 class="text-[17px] font-bold text-slate-900">Your connected home</h2>
+            <p class="text-[12px] text-slate-500">Device records and setup support, all in one place.</p>
+          </div>
+          ${state.connectedDevices.map(d => `
+            <div class="bg-white rounded-2xl p-4 border border-slate-100 flex items-center justify-between">
+              <div>
+                <div class="text-[13.5px] font-bold text-slate-900">${d.name}</div>
+                <div class="text-[11.5px] text-slate-500 mt-0.5">${d.location}</div>
+                <div class="text-[11px] text-[#1B3B6F] font-medium mt-0.5">${d.spec}</div>
+              </div>
+              <span class="text-[10.5px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">Online</span>
+            </div>
+          `).join('')}
+          <button onclick="navigate('support')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Get device setup help</button>
+          <button onclick="navigate('catalog')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Shop compatible devices</button>
+        </div>
+      `;
+    }
+
+    function renderNotifications() {
+      return `
+        ${headerBar('Notifications')}
+        <div class="p-4 space-y-3">
+          <h2 class="text-[17px] font-bold text-slate-900">Your latest updates</h2>
+          ${state.notifications.map(n => `
+            <div onclick="navigate('${n.action}')" class="rounded-2xl p-4 cursor-pointer ${n.tone === 'ice' ? 'bg-[#E6F2FA]' : n.tone === 'sand' ? 'bg-[#F6E2D3]' : 'bg-white border border-slate-100'}">
+              <div class="text-[13px] font-bold text-slate-900">${n.title}</div>
+              <div class="text-[11.5px] text-slate-600 mt-0.5">${n.subtitle} ›</div>
+            </div>
+          `).join('')}
+          <button onclick="navigate('home')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold mt-2">Back to home</button>
+        </div>
+      `;
+    }
+
+    function renderSupport() {
+      return `
+        ${headerBar('Customer Support')}
+        <div class="p-4 space-y-3">
+          <div>
+            <h2 class="text-[17px] font-bold text-slate-900">How can I help?</h2>
+            <p class="text-[12px] text-slate-500">Find the right next step for your order or smart home.</p>
+          </div>
+          ${[
+            { t: 'Orders, delivery & tracking', s: 'View your recent orders and shipment updates', nav: 'orders' },
+            { t: 'Returns & refunds', s: 'Choose the order you need help with', nav: 'return-request' },
+            { t: 'Device setup & compatibility', s: 'See your devices and setup options', nav: 'devices' },
+            { t: 'Plan a smart home', s: 'Book a free design consultation', nav: 'schedule' }
+          ].map(item => `
+            <button onclick="navigate('${item.nav}')" class="w-full bg-white rounded-2xl p-4 border border-slate-100 text-left flex items-center justify-between hover:bg-slate-50">
+              <div>
+                <div class="text-[13px] font-bold text-slate-900">${item.t}</div>
+                <div class="text-[11.5px] text-slate-500 mt-0.5">${item.s}</div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+          `).join('')}
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 text-[12px] text-slate-600">
+            <strong class="text-slate-900 block">Contact NordicNest</strong>
+            support@nordicnest.example • Monday–Friday • 9 AM–6 PM CST
+          </div>
+          <button onclick="navigate('orders')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">View my orders</button>
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      return `
+        ${headerBar('Settings')}
+        <div class="p-4 space-y-3">
+          <h2 class="text-[17px] font-bold text-slate-900">Account preferences</h2>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[13.5px] font-bold text-slate-900">${state.user.name}</div>
+            <div class="text-[11.5px] text-slate-500">${state.user.tier} • Home city: ${state.user.homeCity}</div>
+          </div>
+          ${[
+            { t: 'Shipping addresses', s: 'Manage your default delivery address', nav: 'addresses' },
+            { t: 'Payment method', s: state.selectedPaymentId === 'apple-pay' ? 'Apple Pay' : 'Visa ending 4242', nav: 'payment-methods' },
+            { t: 'Notifications', s: 'Order updates and consultation reminders', nav: 'notifications' },
+            { t: 'Help & support', s: 'Orders, returns and smart-home setup', nav: 'support' }
+          ].map(r => `
+            <button onclick="navigate('${r.nav}')" class="w-full bg-white rounded-2xl p-4 border border-slate-100 text-left flex items-center justify-between">
+              <div>
+                <div class="text-[13px] font-bold text-slate-900">${r.t}</div>
+                <div class="text-[11.5px] text-slate-500">${r.s}</div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+            </button>
+          `).join('')}
+          <button onclick="navigate('account')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Back to account</button>
+        </div>
+      `;
+    }
+
+    function renderReturnRequest() {
+      const reasons = ['Not compatible with my setup', 'Item arrived damaged', 'Changed my mind'];
+      return `
+        ${headerBar('Return Request')}
+        <div class="p-4 space-y-4">
+          <h2 class="text-[17px] font-bold text-slate-900">Start a return</h2>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center gap-3">
+            <img src="${IMAGES.lumaglow}" alt="LumaGlow" class="w-16 h-16 rounded-xl object-cover" />
+            <div>
+              <div class="text-[13px] font-bold text-slate-900">LumaGlow Oak Smart Lamp</div>
+              <div class="text-[11.5px] text-slate-500">Light Oak • Qty 1 • Order total: $64.00</div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[12.5px] font-bold text-slate-900">Why would you like to return it?</div>
+            ${reasons.map(r => `
+              <button onclick="state.returnReason='${r}'; render()" class="w-full text-left px-4 py-3 rounded-2xl border text-[12.5px] font-medium ${state.returnReason === r ? 'bg-[#E6F2FA] border-[#1B3B6F] text-[#1B3B6F] font-semibold' : 'bg-white border-slate-200 text-slate-700'}">${r}</button>
+            `).join('')}
+          </div>
+          <p class="text-[11px] text-slate-500">Submitting a request does not issue a refund. Support will confirm eligibility and provide return instructions.</p>
+          <button onclick="navigate('return-received')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Submit return request</button>
+        </div>
+      `;
+    }
+
+    function renderReturnReceived() {
+      return `
+        ${headerBar('Return Request Received')}
+        <div class="p-4 space-y-4">
+          <div class="w-10 h-10 rounded-full bg-[#E6F2FA] text-[#1B3B6F] flex items-center justify-center"><i data-lucide="check" class="w-5 h-5"></i></div>
+          <h2 class="text-[19px] font-bold text-slate-900">Return request received</h2>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 space-y-2 text-[12.5px]">
+            <div class="font-bold text-slate-900">LumaGlow Oak Smart Lamp</div>
+            <div class="text-slate-500">Light Oak • Qty 1 • Requested value: $64.00</div>
+            <div class="pt-2 border-t border-slate-100"><strong>Reason:</strong> ${state.returnReason}</div>
+            <div class="text-slate-600">Support will review your request and send return instructions to your account. No refund has been issued yet.</div>
+          </div>
+          <button onclick="navigate('orders')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Back to my orders</button>
+          <button onclick="navigate('support')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Contact support</button>
+        </div>
+      `;
+    }
+
+    function renderWriteReview() {
+      const p = getProduct(state.reviewProductId);
+      return `
+        ${headerBar('Write a Review')}
+        <div class="p-4 space-y-4">
+          <h2 class="text-[17px] font-bold text-slate-900">How is your ${p.shortName}?</h2>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 flex items-center gap-3">
+            <img src="${p.image}" alt="${p.shortName}" class="w-14 h-14 rounded-xl object-cover" />
+            <div>
+              <div class="text-[13px] font-bold text-slate-900">${p.name}</div>
+              <div class="text-[11px] text-slate-500">Completed purchase • Qty 1</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[12.5px] font-bold text-slate-900 mb-2">Your rating</div>
+            <div class="flex gap-2">
+              ${[1, 2, 3, 4, 5].map(n => `
+                <button onclick="state.reviewRating=${n}; render()" class="px-3 py-1.5 rounded-full text-[12px] font-bold border ${state.reviewRating >= n ? 'bg-[#1B3B6F] text-white border-[#1B3B6F]' : 'bg-slate-50 text-slate-500 border-slate-200'}">${n} ★</button>
+              `).join('')}
+            </div>
+            <textarea oninput="state.reviewComment=this.value" rows="3" placeholder="Share how it fits into your smart home..." class="w-full mt-3 border border-slate-200 rounded-xl p-2.5 text-[12px] focus:outline-none focus:border-[#1B3B6F]">${state.reviewComment}</textarea>
+          </div>
+          <button onclick="navigate('review-submitted')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Submit rating</button>
+        </div>
+      `;
+    }
+
+    function renderReviewSubmitted() {
+      const p = getProduct(state.reviewProductId);
+      return `
+        ${headerBar('Review Submitted')}
+        <div class="p-4 space-y-4">
+          <div class="w-10 h-10 rounded-full bg-[#E6F2FA] text-[#1B3B6F] flex items-center justify-center"><i data-lucide="check" class="w-5 h-5"></i></div>
+          <h2 class="text-[19px] font-bold text-slate-900">Thanks for your review</h2>
+          <p class="text-[12.5px] text-slate-500">Your feedback helps others choose their smart-home essentials.</p>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100">
+            <div class="text-[13.5px] font-bold text-slate-900">${p.name}</div>
+            <div class="text-[#1B3B6F] font-bold mt-1">${'★'.repeat(state.reviewRating)}${'☆'.repeat(5 - state.reviewRating)}</div>
+            <div class="text-[12px] text-slate-600 mt-1">Your rating has been submitted for review and will appear after moderation.</div>
+          </div>
+          <button onclick="navigate('orders')" class="w-full btn-navy py-3 rounded-full text-[13px] font-semibold">Back to my orders</button>
+          <button onclick="navigate('home')" class="w-full bg-white border border-slate-200 py-3 rounded-full text-[13px] font-semibold text-slate-700">Continue shopping</button>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 5. MAIN RENDER & EVENT BINDINGS
+    // =========================================================
+    const PRIMARY_TABS = new Set(['home', 'categories', 'brands', 'cart', 'account']);
+
+    function render() {
+      const root = document.getElementById('screen-root');
+      const views = {
+        'home': renderHome,
+        'categories': renderCategories,
+        'catalog': renderCatalog,
+        'brands': renderBrandsDirectory,
+        'brand-store': renderBrandStore,
+        'product': renderProduct,
+        'search': renderSearch,
+        'cart': renderCart,
+        'checkout': renderCheckout,
+        'order-confirmed': renderOrderConfirmed,
+        'account': renderAccount,
+        'orders': renderOrders,
+        'track': renderTrack,
+        'setup': renderSetup,
+        'bundle-detail': renderBundleDetail,
+        'bundle-compare': renderBundleCompare,
+        'schedule': renderSchedule,
+        'consultation-confirmed': renderConsultationConfirmed,
+        'wishlist': renderWishlist,
+        'coupons': renderCoupons,
+        'addresses': renderAddresses,
+        'edit-address': renderEditAddress,
+        'payment-methods': renderPaymentMethods,
+        'devices': renderDevices,
+        'notifications': renderNotifications,
+        'support': renderSupport,
+        'settings': renderSettings,
+        'return-request': renderReturnRequest,
+        'return-received': renderReturnReceived,
+        'write-review': renderWriteReview,
+        'review-submitted': renderReviewSubmitted
+      };
+
+      const fn = views[state.screen] || renderHome;
+      root.innerHTML = fn();
+
+      // Bottom nav visibility & active state
+      const bottomNav = document.getElementById('bottom-nav');
+      const hideNavOn = ['product', 'cart', 'checkout'];
+      bottomNav.classList.toggle('hidden', hideNavOn.includes(state.screen));
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const isActive = state.screen === target || (target === 'brands' && (state.screen === 'catalog' || state.screen === 'brand-store'));
+        btn.classList.toggle('text-[#1B3B6F]', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+      });
+
+      // Cart badge
+      const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalQty;
+      badge.classList.toggle('hidden', totalQty === 0);
+
+      // Sync screen jumper
+      const jumper = document.getElementById('screen-jumper');
+      if (jumper && jumper.querySelector(`option[value="${state.screen}"]`)) {
+        jumper.value = state.screen;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.getAttribute('data-nav')));
+    });
+
+    document.getElementById('screen-jumper').addEventListener('change', (e) => {
+      navigate(e.target.value);
+    });
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    // Live countdown timer for Flash Deals
+    setInterval(() => {
+      if (flashSeconds > 0) flashSeconds -= 1;
+      const timerEl = document.getElementById('flash-timer');
+      if (timerEl) {
+        const h = String(Math.floor(flashSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((flashSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(flashSeconds % 60).padStart(2, '0');
+        timerEl.innerHTML = `<span class="bg-[#1B3B6F] px-1.5 py-0.5 rounded">${h}</span><span class="text-[#1B3B6F]">:</span><span class="bg-[#1B3B6F] px-1.5 py-0.5 rounded">${m}</span><span class="text-[#1B3B6F]">:</span><span class="bg-[#1B3B6F] px-1.5 py-0.5 rounded">${s}</span>`;
+      }
+    }, 1000);
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
