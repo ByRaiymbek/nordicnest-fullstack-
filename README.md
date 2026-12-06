@@ -4,7 +4,7 @@ Smart-home e-commerce and consultation demo built with a vanilla JavaScript fron
 
 ## Demo Video
 
-<video src="https://github.com/user-attachments/assets/87dd2354-e146-4bf0-9921-5b7dfa45c1c8" controls width="720">
+<video src="https://github.com/user-attachments/assets/e607a2f4-e4bd-4a70-aba4-444d66dbf83f" controls width="720">
   <a href="https://github.com/user-attachments/assets/e607a2f4-e4bd-4a70-aba4-444d66dbf83f">Watch the NordicNest demo</a>
 </video>
 
